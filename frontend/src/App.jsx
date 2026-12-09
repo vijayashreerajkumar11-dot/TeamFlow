@@ -78,11 +78,11 @@ function CalendarView({ tasks }) {
         </div>
 
         <div className="calendar-navigation">
-          <button onClick={goToPreviousMonth}>‹</button>
+          <button onClick={goToPreviousMonth}>â€¹</button>
 
           <h3>{monthName}</h3>
 
-          <button onClick={goToNextMonth}>›</button>
+          <button onClick={goToNextMonth}>â€º</button>
 
           <button
             className="calendar-today-btn"
@@ -261,10 +261,10 @@ function DashboardAnalytics({ tasks, projects }) {
     <div className="dashboard-panel analytics-dashboard-panel">
       <div className="dashboard-panel-heading">
         <div>
-          <h2>Workspace Analytics 📊</h2>
+          <h2>Workspace Analytics ðŸ“Š</h2>
           <p>Understand your team's performance.</p>
         </div>
-        <span className="dashboard-panel-icon">📈</span>
+        <span className="dashboard-panel-icon">ðŸ“ˆ</span>
       </div>
 
       {/* TASK DISTRIBUTION */}
@@ -389,7 +389,7 @@ function MessagesView({ authToken, authUser }) {
     const fetchUsers = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/messages/users",
+          "https://teamflow-9o6j.onrender.com/api/messages/users",
           {
             headers: {
               Authorization: `Bearer ${authToken}`
@@ -430,7 +430,7 @@ function MessagesView({ authToken, authUser }) {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/messages/${selectedUserId}`,
+          `https://teamflow-9o6j.onrender.com/api/messages/${selectedUserId}`,
           {
             headers: {
               Authorization: `Bearer ${authToken}`
@@ -473,7 +473,7 @@ function MessagesView({ authToken, authUser }) {
   useEffect(() => {
     if (!authToken || !authUser?.id) return;
 
-    const socket = io("http://localhost:5000", {
+    const socket = io("https://teamflow-9o6j.onrender.com", {
       auth: {
         token: authToken
       }
@@ -540,7 +540,7 @@ function MessagesView({ authToken, authUser }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/messages/${selectedUserId}`,
+        `https://teamflow-9o6j.onrender.com/api/messages/${selectedUserId}`,
         {
           method: "POST",
           headers: {
@@ -584,7 +584,7 @@ function MessagesView({ authToken, authUser }) {
     <section className="messages-app">
       <div className="messages-heading">
         <div>
-          <h2>Team Messages 💬</h2>
+          <h2>Team Messages ðŸ’¬</h2>
           <p>Stay connected with your team.</p>
         </div>
 
@@ -677,7 +677,7 @@ function MessagesView({ authToken, authUser }) {
                   </div>
                 ) : currentMessages.length === 0 ? (
                   <div className="messages-empty-chat">
-                    <div>👋</div>
+                    <div>ðŸ‘‹</div>
                     <h3>Start a conversation!</h3>
                     <p>
                       Send your first message to {selectedUser.name}.
@@ -730,13 +730,13 @@ function MessagesView({ authToken, authUser }) {
                 />
 
                 <button type="submit" disabled={!draft.trim()}>
-                  Send ➤
+                  Send âž¤
                 </button>
               </form>
             </>
           ) : (
             <div className="messages-empty-chat">
-              <div>💬</div>
+              <div>ðŸ’¬</div>
               <h3>No conversations yet</h3>
               <p>Register another account to start chatting.</p>
             </div>
@@ -769,7 +769,7 @@ function AuthPage({ onAuthSuccess }) {
       const endpoint = isLogin ? "login" : "register";
 
       const response = await fetch(
-        `http://localhost:5000/api/auth/${endpoint}`,
+        `https://teamflow-9o6j.onrender.com/api/auth/${endpoint}`,
         {
           method: "POST",
           headers: {
@@ -808,7 +808,7 @@ function AuthPage({ onAuthSuccess }) {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <div className="auth-logo">✦ TeamFlow</div>
+        <div className="auth-logo">âœ¦ TeamFlow</div>
 
         <div className="auth-heading">
           <h1>{isLogin ? "Welcome back!" : "Create your account"}</h1>
@@ -858,8 +858,8 @@ function AuthPage({ onAuthSuccess }) {
             {loading
               ? "Please wait..."
               : isLogin
-              ? "Sign In →"
-              : "Create Account →"}
+              ? "Sign In â†’"
+              : "Create Account â†’"}
           </button>
         </form>
 
@@ -924,7 +924,7 @@ useEffect(() => {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/workspace",
+                "https://teamflow-9o6j.onrender.com/api/workspace",
                 {
                     method: "GET",
                     headers: {
@@ -946,7 +946,7 @@ useEffect(() => {
                 const savedMembers = loadSavedData("teamflow_members", []);
 
                 const saveResponse = await fetch(
-                    "http://localhost:5000/api/workspace",
+                    "https://teamflow-9o6j.onrender.com/api/workspace",
                     {
                         method: "PUT",
                         headers: {
@@ -1038,19 +1038,19 @@ useEffect(() => {
         name: "Website Redesign",
         description: "Redesigning the company website.",
         progress: 75,
-        icon: "🎨",
+        icon: "ðŸŽ¨",
       },
       {
         name: "Mobile Application",
         description: "Building a new mobile experience.",
         progress: 45,
-        icon: "📱",
+        icon: "ðŸ“±",
       },
       {
         name: "Marketing Campaign",
         description: "Planning the next campaign launch.",
         progress: 90,
-        icon: "🚀",
+        icon: "ðŸš€",
       },
     ])
   );
@@ -1132,7 +1132,7 @@ useEffect(() => {
     const saveWorkspace = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/workspace",
+                "https://teamflow-9o6j.onrender.com/api/workspace",
                 {
                     method: "PUT",
                     headers: {
@@ -1224,7 +1224,7 @@ useEffect(() => {
         description:
           projectDescription.trim() || "No description added.",
         progress: 0,
-        icon: "📁",
+        icon: "ðŸ“",
       };
 
       setProjects((previous) => [...previous, newProject]);
@@ -1463,7 +1463,7 @@ useEffect(() => {
     <div className="app">
       {/* SIDEBAR */}
       <aside className="sidebar">
-        <h2 className="logo">✦ TeamFlow</h2>
+        <h2 className="logo">âœ¦ TeamFlow</h2>
 
         <p className="menu-title">WORKSPACE</p>
 
@@ -1472,39 +1472,39 @@ useEffect(() => {
             className={activeSection === "Dashboard" ? "active" : ""}
             onClick={() => setActiveSection("Dashboard")}
           >
-            ▦ Dashboard
+            â–¦ Dashboard
           </a>
 
           <a
             className={activeSection === "Calendar" ? "active" : ""}
             onClick={() => setActiveSection("Calendar")}
           >
-            📅 Calendar
+            ðŸ“… Calendar
           </a>
 
           <a
   className={activeSection === "Projects" ? "active" : ""}
   onClick={() => setActiveSection("Projects")}
 >
-  📁 Projects
+  ðŸ“ Projects
 </a>
           <a
   className={activeSection === "My Tasks" ? "active" : ""}
   onClick={() => setActiveSection("My Tasks")}
 >
-  ✓ My Tasks
+  âœ“ My Tasks
 </a>
          <a
   className={activeSection === "Team Members" ? "active" : ""}
   onClick={() => setActiveSection("Team Members")}
 >
-  👥 Team Members
+  ðŸ‘¥ Team Members
 </a>
           <a
   className={activeSection === "Messages" ? "active" : ""}
   onClick={() => setActiveSection("Messages")}
 >
-  💬 Messages
+  ðŸ’¬ Messages
 </a>
         </nav>
 
@@ -1515,13 +1515,13 @@ useEffect(() => {
   className={activeSection === "Notifications" ? "active" : ""}
   onClick={() => setActiveSection("Notifications")}
 >
-  🔔 Notifications
+  ðŸ”” Notifications
 </a>
           <a
   className={activeSection === "Settings" ? "active" : ""}
   onClick={() => setActiveSection("Settings")}
 >
-  ⚙️ Settings
+  âš™ï¸ Settings
 </a>
         </nav>
 
@@ -1540,7 +1540,7 @@ useEffect(() => {
     onClick={handleLogout}
     title="Logout"
   >
-    ↪
+    â†ª
   </button>
 </div>
       </aside>
@@ -1579,14 +1579,14 @@ useEffect(() => {
     <div className="dashboard-welcome">
       <div>
         <span className="dashboard-eyebrow">YOUR WORKSPACE</span>
-        <h1>Let's make things happen! ✨</h1>
+        <h1>Let's make things happen! âœ¨</h1>
         <p>
           Here's what's happening across your workspace today.
           Keep moving forward!
         </p>
       </div>
 
-      <div className="dashboard-welcome-icon">🚀</div>
+      <div className="dashboard-welcome-icon">ðŸš€</div>
     </div>
 
     {/* STATISTICS */}
@@ -1595,7 +1595,7 @@ useEffect(() => {
       <div className="dashboard-stat-card purple-stat">
         <div className="dashboard-stat-top">
           <span>Total Projects</span>
-          <div className="dashboard-stat-icon">📁</div>
+          <div className="dashboard-stat-icon">ðŸ“</div>
         </div>
         <h2>{projects.length}</h2>
         <p>Your workspace projects</p>
@@ -1604,7 +1604,7 @@ useEffect(() => {
       <div className="dashboard-stat-card blue-stat">
         <div className="dashboard-stat-top">
           <span>Active Tasks</span>
-          <div className="dashboard-stat-icon">⚡</div>
+          <div className="dashboard-stat-icon">âš¡</div>
         </div>
         <h2>{activeTasks}</h2>
         <p>Tasks waiting to be completed</p>
@@ -1613,7 +1613,7 @@ useEffect(() => {
       <div className="dashboard-stat-card green-stat">
         <div className="dashboard-stat-top">
           <span>Completed Tasks</span>
-          <div className="dashboard-stat-icon">✓</div>
+          <div className="dashboard-stat-icon">âœ“</div>
         </div>
         <h2>{completedTasks}</h2>
         <p>Successfully completed</p>
@@ -1622,7 +1622,7 @@ useEffect(() => {
       <div className="dashboard-stat-card orange-stat">
         <div className="dashboard-stat-top">
           <span>Team Members</span>
-          <div className="dashboard-stat-icon">👥</div>
+          <div className="dashboard-stat-icon">ðŸ‘¥</div>
         </div>
         <h2>{teamMembers.length}</h2>
         <p>People in your workspace</p>
@@ -1645,7 +1645,7 @@ useEffect(() => {
             <h2>Quick Actions</h2>
             <p>What would you like to do?</p>
           </div>
-          <span className="dashboard-panel-icon">⚡</span>
+          <span className="dashboard-panel-icon">âš¡</span>
         </div>
 
         <button
@@ -1657,12 +1657,12 @@ useEffect(() => {
             setShowModal(true);
           }}
         >
-          <span>📁</span>
+          <span>ðŸ“</span>
           <div>
             <strong>Create Project</strong>
             <small>Start something new</small>
           </div>
-          <span className="action-arrow">→</span>
+          <span className="action-arrow">â†’</span>
         </button>
 
         <button
@@ -1672,24 +1672,24 @@ useEffect(() => {
             setShowTaskModal(true);
           }}
         >
-          <span>📝</span>
+          <span>ðŸ“</span>
           <div>
             <strong>Create Task</strong>
             <small>Add work to your board</small>
           </div>
-          <span className="action-arrow">→</span>
+          <span className="action-arrow">â†’</span>
         </button>
 
         <button
           className="dashboard-action-button action-green"
           onClick={() => setShowMemberModal(true)}
         >
-          <span>👥</span>
+          <span>ðŸ‘¥</span>
           <div>
             <strong>Add Team Member</strong>
             <small>Grow your team</small>
           </div>
-          <span className="action-arrow">→</span>
+          <span className="action-arrow">â†’</span>
         </button>
 
       </div>
@@ -1699,7 +1699,7 @@ useEffect(() => {
     <div className="dashboard-panel dashboard-projects-panel">
       <div className="dashboard-panel-heading">
         <div>
-          <h2>Project Progress 🚀</h2>
+          <h2>Project Progress ðŸš€</h2>
           <p>See how your projects are progressing.</p>
         </div>
 
@@ -1707,13 +1707,13 @@ useEffect(() => {
           className="dashboard-view-button"
           onClick={() => setActiveSection("Projects")}
         >
-          View All →
+          View All â†’
         </button>
       </div>
 
       {projects.length === 0 ? (
         <div className="dashboard-empty">
-          <span>📁</span>
+          <span>ðŸ“</span>
           <p>No projects yet. Create your first project!</p>
         </div>
       ) : (
@@ -1731,7 +1731,7 @@ useEffect(() => {
             return (
               <div className="dashboard-project-item" key={project.name}>
                 <div className="dashboard-project-icon">
-                  {project.icon || ["🚀", "💡", "🎯", "🌟"][index % 4]}
+                  {project.icon || ["ðŸš€", "ðŸ’¡", "ðŸŽ¯", "ðŸŒŸ"][index % 4]}
                 </div>
 
                 <div className="dashboard-project-details">
@@ -1747,7 +1747,7 @@ useEffect(() => {
                   </div>
 
                   <small>
-                    {projectTasks.length} tasks · {progress === 100
+                    {projectTasks.length} tasks Â· {progress === 100
                       ? "Completed"
                       : "In progress"}
                   </small>
@@ -1766,7 +1766,7 @@ useEffect(() => {
       <div className="dashboard-panel">
         <div className="dashboard-panel-heading">
           <div>
-            <h2>Upcoming Deadlines 📅</h2>
+            <h2>Upcoming Deadlines ðŸ“…</h2>
             <p>Tasks with scheduled due dates.</p>
           </div>
 
@@ -1774,13 +1774,13 @@ useEffect(() => {
             className="dashboard-view-button"
             onClick={() => setActiveSection("My Tasks")}
           >
-            View All →
+            View All â†’
           </button>
         </div>
 
         {tasks.filter((task) => task.dueDate).length === 0 ? (
           <div className="dashboard-empty">
-            <span>🎉</span>
+            <span>ðŸŽ‰</span>
             <p>No deadlines scheduled yet.</p>
           </div>
         ) : (
@@ -1798,7 +1798,7 @@ useEffect(() => {
 
                 return (
                   <div className="dashboard-deadline-item" key={task.id}>
-                    <div className="deadline-date-icon">📅</div>
+                    <div className="deadline-date-icon">ðŸ“…</div>
 
                     <div className="deadline-details">
                       <strong>{task.name}</strong>
@@ -1821,7 +1821,7 @@ useEffect(() => {
       <div className="dashboard-panel">
         <div className="dashboard-panel-heading">
           <div>
-            <h2>Your Team 👥</h2>
+            <h2>Your Team ðŸ‘¥</h2>
             <p>Meet your workspace members.</p>
           </div>
 
@@ -1829,13 +1829,13 @@ useEffect(() => {
             className="dashboard-view-button"
             onClick={() => setActiveSection("Team Members")}
           >
-            View All →
+            View All â†’
           </button>
         </div>
 
         {teamMembers.length === 0 ? (
           <div className="dashboard-empty">
-            <span>👥</span>
+            <span>ðŸ‘¥</span>
             <p>No team members yet.</p>
           </div>
         ) : (
@@ -1880,7 +1880,7 @@ useEffect(() => {
   <section className="projects projects-page attractive-projects-page">
     <div className="section-heading">
       <div>
-        <h2>Explore Your Projects ✨</h2>
+        <h2>Explore Your Projects âœ¨</h2>
         <p className="task-subtitle">
           Organize ideas, track progress, and bring your goals to life.
         </p>
@@ -1896,7 +1896,7 @@ useEffect(() => {
 
     <div className="project-overview">
       <div className="project-overview-card">
-        <span>📁</span>
+        <span>ðŸ“</span>
         <div>
           <strong>{projects.length}</strong>
           <p>Total Projects</p>
@@ -1904,7 +1904,7 @@ useEffect(() => {
       </div>
 
       <div className="project-overview-card">
-        <span>⚡</span>
+        <span>âš¡</span>
         <div>
           <strong>
             {projects.filter((p) => Number(p.progress) > 0 && Number(p.progress) < 100).length}
@@ -1914,7 +1914,7 @@ useEffect(() => {
       </div>
 
       <div className="project-overview-card">
-        <span>🏆</span>
+        <span>ðŸ†</span>
         <div>
           <strong>
             {projects.filter((p) => Number(p.progress) === 100).length}
@@ -1927,7 +1927,7 @@ useEffect(() => {
     <div className="attractive-project-grid">
       {projects.length === 0 ? (
         <div className="project-empty-state">
-          <span>🚀</span>
+          <span>ðŸš€</span>
           <h3>Your next big idea starts here!</h3>
           <p>Create your first project to get started.</p>
           <button
@@ -1949,7 +1949,7 @@ useEffect(() => {
 
           const progress = Number(project.progress) || 0;
 
-          const icons = ["🚀", "💡", "🎯", "🌟", "💻", "🎨"];
+          const icons = ["ðŸš€", "ðŸ’¡", "ðŸŽ¯", "ðŸŒŸ", "ðŸ’»", "ðŸŽ¨"];
 
           return (
             <div className="attractive-project-card" key={project.id || project.name}>
@@ -1970,8 +1970,8 @@ useEffect(() => {
               </p>
 
               <div className="project-task-summary">
-                <span>📋 {projectTasks.length} Tasks</span>
-                <span>✓ {completedTasks.length} Completed</span>
+                <span>ðŸ“‹ {projectTasks.length} Tasks</span>
+                <span>âœ“ {completedTasks.length} Completed</span>
               </div>
 
               <div className="project-progress-heading">
@@ -2006,14 +2006,14 @@ useEffect(() => {
                   className="project-edit-btn"
                   onClick={() => openEditProject(project)}
                 >
-                  ✏️ Edit
+                  âœï¸ Edit
                 </button>
 
                 <button
                   className="project-delete-btn"
                   onClick={() => deleteProject(project.name)}
                 >
-                  🗑 Delete
+                  ðŸ—‘ Delete
                 </button>
               </div>
             </div>
@@ -2031,7 +2031,7 @@ useEffect(() => {
 
     <div className="section-heading">
       <div>
-        <h2>My Tasks ✨</h2>
+        <h2>My Tasks âœ¨</h2>
         <p>Stay organized, track progress, and get things done.</p>
       </div>
 
@@ -2049,7 +2049,7 @@ useEffect(() => {
     {/* TASK OVERVIEW */}
     <div className="task-overview">
       <div className="task-overview-card">
-        <span>📋</span>
+        <span>ðŸ“‹</span>
         <div>
           <strong>{tasks.length}</strong>
           <p>Total Tasks</p>
@@ -2057,7 +2057,7 @@ useEffect(() => {
       </div>
 
       <div className="task-overview-card">
-        <span>⚡</span>
+        <span>âš¡</span>
         <div>
           <strong>
             {tasks.filter((t) => t.status === "In Progress").length}
@@ -2067,7 +2067,7 @@ useEffect(() => {
       </div>
 
       <div className="task-overview-card">
-        <span>✅</span>
+        <span>âœ…</span>
         <div>
           <strong>
             {tasks.filter((t) => t.status === "Completed").length}
@@ -2077,7 +2077,7 @@ useEffect(() => {
       </div>
 
       <div className="task-overview-card">
-        <span>🔥</span>
+        <span>ðŸ”¥</span>
         <div>
           <strong>
             {tasks.filter((t) => t.priority === "High").length}
@@ -2092,7 +2092,7 @@ useEffect(() => {
       <input
         type="text"
         className="task-search"
-        placeholder="🔍 Search your tasks..."
+        placeholder="ðŸ” Search your tasks..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
@@ -2125,7 +2125,7 @@ useEffect(() => {
           setFilterStatus("All");
         }}
       >
-        ↻ Reset
+        â†» Reset
       </button>
     </div>
 
@@ -2140,7 +2140,7 @@ useEffect(() => {
     <div className="attractive-task-list">
       {filteredTasks.length === 0 ? (
         <div className="attractive-empty-tasks">
-          <span>🎯</span>
+          <span>ðŸŽ¯</span>
           <h3>No tasks found</h3>
           <p>Try changing your filters or create a new task.</p>
         </div>
@@ -2174,11 +2174,11 @@ useEffect(() => {
                 </div>
 
                 <div className="attractive-task-meta">
-                  <span>📁 {project ? project.name : task.project || "No Project"}</span>
-                  <span>👤 {member ? member.name : "Unassigned"}</span>
+                  <span>ðŸ“ {project ? project.name : task.project || "No Project"}</span>
+                  <span>ðŸ‘¤ {member ? member.name : "Unassigned"}</span>
 
                   {task.dueDate && (
-                    <span>📅 {formatDueDate(task.dueDate)}</span>
+                    <span>ðŸ“… {formatDueDate(task.dueDate)}</span>
                   )}
                 </div>
 
@@ -2190,9 +2190,9 @@ useEffect(() => {
                       updateTaskStatus(task.id, e.target.value)
                     }
                   >
-                    <option value="To Do">🕒 To Do</option>
-                    <option value="In Progress">⚡ In Progress</option>
-                    <option value="Completed">✅ Completed</option>
+                    <option value="To Do">ðŸ•’ To Do</option>
+                    <option value="In Progress">âš¡ In Progress</option>
+                    <option value="Completed">âœ… Completed</option>
                   </select>
 
                   <div className="attractive-task-actions">
@@ -2200,14 +2200,14 @@ useEffect(() => {
                       onClick={() => openEditTask(task)}
                       title="Edit Task"
                     >
-                      ✏️ Edit
+                      âœï¸ Edit
                     </button>
 
                     <button
                       onClick={() => deleteTask(task.id)}
                       title="Delete Task"
                     >
-                      🗑️ Delete
+                      ðŸ—‘ï¸ Delete
                     </button>
                   </div>
                 </div>
@@ -2225,7 +2225,7 @@ useEffect(() => {
   <section className="projects projects-page team-members-page">
     <div className="section-heading">
       <div>
-        <h2>Meet Your Team 👥</h2>
+        <h2>Meet Your Team ðŸ‘¥</h2>
         <p className="task-subtitle">
           Your people. Your projects. One powerful team.
         </p>
@@ -2309,7 +2309,7 @@ useEffect(() => {
   <section className="projects projects-page notifications-page">
     <div className="section-heading">
       <div>
-        <h2>Notifications 🔔</h2>
+        <h2>Notifications ðŸ””</h2>
         <p className="task-subtitle">
           Stay updated with your team's latest activity.
         </p>
@@ -2319,7 +2319,7 @@ useEffect(() => {
     <div className="notification-list">
       {tasks.length === 0 && projects.length === 0 ? (
         <div className="notification-empty">
-          <span>✨</span>
+          <span>âœ¨</span>
           <h3>You're all caught up!</h3>
           <p>New project and task activity will appear here.</p>
         </div>
@@ -2328,7 +2328,7 @@ useEffect(() => {
           {tasks.slice().reverse().map((task) => (
             <div className="notification-card" key={task.id}>
               <div className="notification-icon task-notification">
-                ✓
+                âœ“
               </div>
               <div className="notification-content">
                 <h3>Task: {task.name}</h3>
@@ -2345,7 +2345,7 @@ useEffect(() => {
           {projects.slice().reverse().map((project, index) => (
             <div className="notification-card" key={project.id || project.name || index}>
               <div className="notification-icon project-notification">
-                📁
+                ðŸ“
               </div>
               <div className="notification-content">
                 <h3>Project: {project.name}</h3>
@@ -2376,7 +2376,7 @@ useEffect(() => {
         setTheme(theme === "dark" ? "light" : "dark")
       }
     >
-      {theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode"}
+      {theme === "dark" ? "â˜€ï¸ Light Mode" : "ðŸŒ™ Dark Mode"}
     </button>
   </div>
 </div>
@@ -2384,7 +2384,7 @@ useEffect(() => {
   <section className="projects projects-page settings-page">
     <div className="section-heading">
       <div>
-        <h2>Settings ⚙️</h2>
+        <h2>Settings âš™ï¸</h2>
         <p className="task-subtitle">
           Manage your TeamFlow profile and preferences.
         </p>
@@ -2394,7 +2394,7 @@ useEffect(() => {
     <div className="settings-grid">
 
       <div className="settings-card">
-        <div className="settings-card-icon">👤</div>
+        <div className="settings-card-icon">ðŸ‘¤</div>
         <h3>Profile Information</h3>
         <p>Manage your workspace profile.</p>
 
@@ -2410,7 +2410,7 @@ useEffect(() => {
       </div>
 
       <div className="settings-card">
-        <div className="settings-card-icon">📊</div>
+        <div className="settings-card-icon">ðŸ“Š</div>
         <h3>Workspace Overview</h3>
         <p>Your current TeamFlow workspace statistics.</p>
 
@@ -2431,7 +2431,7 @@ useEffect(() => {
       </div>
 
       <div className="settings-card">
-        <div className="settings-card-icon">💾</div>
+        <div className="settings-card-icon">ðŸ’¾</div>
         <h3>Data & Storage</h3>
         <p>Your project information is saved in this browser.</p>
 
@@ -2442,14 +2442,14 @@ useEffect(() => {
       </div>
 
       <div className="settings-card">
-        <div className="settings-card-icon">🚀</div>
+        <div className="settings-card-icon">ðŸš€</div>
         <h3>About TeamFlow</h3>
         <p>
           A modern workspace to manage projects, organize tasks,
           and collaborate with your team.
         </p>
 
-        <span className="version-label">TeamFlow • Version 1.0</span>
+        <span className="version-label">TeamFlow â€¢ Version 1.0</span>
       </div>
 
     </div>
@@ -2480,7 +2480,7 @@ useEffect(() => {
                 className="close-btn"
                 onClick={closeMemberModal}
               >
-                ×
+                Ã—
               </button>
             </div>
 
@@ -2567,7 +2567,7 @@ useEffect(() => {
                 className="close-btn"
                 onClick={resetProjectForm}
               >
-                ×
+                Ã—
               </button>
             </div>
 
@@ -2643,7 +2643,7 @@ useEffect(() => {
                 className="close-btn"
                 onClick={resetTaskForm}
               >
-                ×
+                Ã—
               </button>
             </div>
 
@@ -2756,3 +2756,4 @@ useEffect(() => {
 }
 
 export default App;
+
