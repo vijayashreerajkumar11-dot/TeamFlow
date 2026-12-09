@@ -21,7 +21,7 @@ const server = http.createServer(app);
 
 // Middleware
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5173", process.env.FRONTEND_URL].filter(Boolean),
     methods: ["GET", "POST", "PUT", "DELETE"]
 }));
 
@@ -33,7 +33,7 @@ app.use("/api/messages", messageRoutes);
 // Socket.IO setup
 const io = new Server(server, {
     cors: {
-        origin: "http://localhost:5173",
+        origin: ["http://localhost:5173", process.env.FRONTEND_URL].filter(Boolean),
         methods: ["GET", "POST"]
     }
 });
